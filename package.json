@@ -1,0 +1,57 @@
+{
+  "name": "spheal-pet",
+  "version": "1.0.0",
+  "description": "Spheal Desktop Pet | Unofficial, non-commercial fan project for Windows",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "snap": "electron . --snapshot",
+    "build:exe": "electron-builder --win portable"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "three": "^0.188.0"
+  },
+  "build": {
+    "appId": "com.fanart.sphealpet",
+    "productName": "SphealPet",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "model/spheal.glb",
+      "model/ice_floe.glb",
+      "assets/icon.png",
+      "!node_modules/**",
+      "!tools/**",
+      "!modelsrc/**",
+      "!snapshots/**",
+      "LICENSE",
+      "FAN_NOTICE.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "SphealPet.exe"
+    },
+    "copyright": "Unofficial fan project - non-commercial use only"
+  },
+  "private": true,
+  "author": "nossenrick"
+}
